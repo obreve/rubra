@@ -25,7 +25,7 @@ jobs:
     name: Conferir versão
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: A tag deve ser igual à versão do Cargo.toml
         run: |
           versao=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
@@ -47,7 +47,7 @@ jobs:
           - arquitetura: x86
             alvo: i686-pc-windows-msvc
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.alvo }}
@@ -68,7 +68,7 @@ jobs:
           Copy-Item -Recurse exemplos $pasta/
           Compress-Archive -Path $pasta -DestinationPath "$pasta.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-${{ matrix.arquitetura }}
           path: |
@@ -80,7 +80,7 @@ jobs:
     needs: conferir
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-apple-darwin, aarch64-apple-darwin
@@ -107,7 +107,7 @@ jobs:
           cp -R exemplos "$pasta/"
           tar -czf "$pasta.tar.gz" "$pasta"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-universal
           path: rubra-macos-universal.tar.gz
@@ -127,7 +127,7 @@ jobs:
             maquina: ubuntu-24.04-arm
             alvo: aarch64-unknown-linux-musl
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.alvo }}
@@ -149,7 +149,7 @@ jobs:
           cp -r exemplos "$pasta/"
           tar -czf "$pasta.tar.gz" "$pasta"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arquitetura }}
           path: rubra-linux-${{ matrix.arquitetura }}.tar.gz
@@ -159,9 +159,9 @@ jobs:
     needs: [windows, macos, linux]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artefatos
           merge-multiple: true
@@ -194,7 +194,7 @@ jobs:
           } >> notas.md
           cat notas.md
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Rubra ${{ github.ref_name }}
           body_path: notas.md

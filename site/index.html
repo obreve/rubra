@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Rubra — linguagem de programação educacional em português brasileiro."
+  >
+  <title>Rubra — Linguagem de Programação em Português Brasileiro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/rubra/index.html" aria-label="Rubra">
+        <span class="brand-symbol">{R}</span>
+        <span class="brand-text">
+          <strong>Rubra</strong>
+          <small>Linguagem de programação</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#linguagem">Linguagem</a>
+        <a href="#recursos">Recursos</a>
+        <a href="manual/manual.html">Manual</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/obreve/rubra">GitHub</a>
+      </nav>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Alternar tema"
+        title="Alternar tema"
+      >
+        <span id="themeIcon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="version-badge"><span data-versao>Rubra 0.1.0</span> · em desenvolvimento</span>
+
+          <h1>
+            Programação em
+            <span>português brasileiro.</span>
+          </h1>
+
+          <p class="hero-description">
+            Uma linguagem educacional criada para ensinar algoritmos e fundamentos
+            de programação com uma sintaxe clara, consistente e próxima da forma
+            como estudantes brasileiros leem e escrevem.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              id="botaoDownload"
+              href="#download"
+            >
+              Baixar a Rubra
+            </a>
+
+            <a
+              class="button button-ghost"
+              href="manual/manual.html"
+            >
+              Ler o manual
+            </a>
+          </div>
+
+          <div class="hero-details">
+            <span>Windows · macOS · Linux</span>
+            <span>Código aberto</span>
+            <span>Sintaxe em português</span>
+          </div>
+        </div>
+
+        <div class="editor-shell" aria-label="Exemplo de código Rubra">
+          <div class="editor-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="editor-file">primeiro.rubra</div>
+          </div>
+
+          <div class="editor-body">
+            <div class="line-numbers" aria-hidden="true">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+            </div>
+
+            <pre><code><span class="kw">texto</span> nome <span class="op">&lt;-</span> <span class="str">"Ana"</span>
+<span class="kw">inteiro</span> idade <span class="op">&lt;-</span> <span class="num">16</span>
+<span class="kw">real</span> media <span class="op">&lt;-</span> <span class="num">8,5</span>
+
+<span class="fn">mostre</span> <span class="str">"Aluno: {nome}"</span>
+<span class="fn">mostre</span> <span class="str">"Idade: {idade}"</span>
+<span class="fn">mostre</span> <span class="str">"Média: {media}"</span></code></pre>
+          </div>
+
+          <div class="editor-output">
+            <div class="output-label">Saída</div>
+            <code>Aluno: Ana<br>Idade: 16<br>Média: 8,5</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="language-strip">
+      <div class="container language-strip-inner">
+        <div>
+          <strong>Feita para ensinar programação.</strong>
+          <span>Sem esconder os conceitos importantes.</span>
+        </div>
+
+        <div class="syntax-chips">
+          <code>real nota &lt;- 8,5</code>
+          <code>se ... caso contrario</code>
+          <code>contando i de 1 ate 10</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="linguagem">
+      <div class="container section-grid">
+        <div class="section-intro">
+          <span class="section-label">A linguagem</span>
+          <h2>Uma sintaxe pensada para o contexto brasileiro.</h2>
+
+          <p>
+            A Rubra mantém os fundamentos da programação visíveis ao estudante,
+            mas elimina parte da tradução mental necessária quando se aprende
+            diretamente por linguagens em inglês.
+          </p>
+        </div>
+
+        <div class="language-points">
+          <article>
+            <span class="point-index">01</span>
+            <div>
+              <h3>Palavras em português</h3>
+              <p>
+                Estruturas como <code>mostre</code>, <code>pergunte</code>,
+                <code>se</code>, <code>caso</code>, <code>contando</code>,
+                <code>enquanto</code>, <code>rotina</code> e <code>funcao</code>.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <span class="point-index">02</span>
+            <div>
+              <h3>Notação brasileira</h3>
+              <p>
+                Números reais usam vírgula decimal: <code>8,5</code>.
+                Parâmetros, argumentos e itens de listas são separados por
+                <code>;</code>.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <span class="point-index">03</span>
+            <div>
+              <h3>Conceitos explícitos</h3>
+              <p>
+                Tipos, operadores, escopo, listas, funções, retorno,
+                recursividade e estruturas de controle fazem parte da linguagem.
+                Erros de sintaxe e de tipo são explicados antes de executar.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="recursos">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">Recursos</span>
+            <h2>Fundamentos essenciais em uma linguagem compacta.</h2>
+          </div>
+
+          <p>
+            A Rubra foi desenhada para acompanhar a progressão do aluno,
+            do primeiro programa até estruturas mais avançadas.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-mark">01</span>
+            <h3>Tipos de dados</h3>
+            <p><code>inteiro</code>, <code>real</code>, <code>texto</code> e <code>logico</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-mark">02</span>
+            <h3>Entrada e saída</h3>
+            <p>Leitura com <code>pergunte</code> e saída com <code>mostre</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-mark">03</span>
+            <h3>Decisões</h3>
+            <p><code>se</code>, <code>caso</code> e <code>caso contrario</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-mark">04</span>
+            <h3>Repetições</h3>
+            <p><code>contando</code> (crescente ou <code>decrescendo</code>), <code>enquanto</code> e <code>repita ... ate que</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-mark">05</span>
+            <h3>Listas</h3>
+            <p>Listas tipadas, índice inicial em 1, <code>adicione</code>, <code>insira</code>, <code>remova</code> e <code>para cada</code>.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-mark">06</span>
+            <h3>Funções e rotinas</h3>
+            <p>Parâmetros, <code>altera</code>, retorno, escopo e recursividade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section code-section">
+      <div class="container code-showcase">
+        <div class="code-copy">
+          <span class="section-label">Código Rubra</span>
+          <h2>Leitura direta, sem perder estrutura.</h2>
+
+          <p>
+            A sintaxe busca ser legível desde o início, mas continua exigindo
+            que o estudante compreenda variáveis, tipos, expressões,
+            funções e fluxo de execução.
+          </p>
+
+          <a class="text-link" href="manual/manual.html">
+            Consultar manual da linguagem →
+          </a>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>media.rubra</span>
+            <button id="copyCode" type="button">Copiar</button>
+          </div>
+
+          <pre><code id="exampleCode"><span class="kw">funcao</span> calcularMedia <span class="kw">requer</span> (<span class="kw">real</span> a; <span class="kw">real</span> b) <span class="kw">resulta em real</span> {
+    <span class="kw">devolva</span> (a + b) / <span class="num">2</span>
+}
+
+<span class="kw">real</span> nota1 <span class="op">&lt;-</span> <span class="num">7,5</span>
+<span class="kw">real</span> nota2 <span class="op">&lt;-</span> <span class="num">8,75</span>
+
+<span class="kw">real</span> media <span class="op">&lt;-</span> calcularMedia(nota1; nota2)
+
+<span class="fn">mostre</span> <span class="str">"Média: {media}"</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="container download-panel">
+        <div class="download-copy">
+          <span class="section-label">Download</span>
+          <h2>Instale a Rubra.</h2>
+          <p>
+            Um único executável, sem dependências, para Windows, macOS e Linux.
+            Depois de instalar, execute programas <code>.rubra</code> pelo terminal.
+          </p>
+          <p class="download-meta-line">
+            <span data-versao>Rubra 0.1.0</span><span data-data></span> ·
+            <a href="https://github.com/obreve/rubra/releases">todas as versões</a> ·
+            <a href="https://github.com/obreve/rubra/blob/main/CHANGELOG.md">o que mudou</a>
+          </p>
+        </div>
+
+        <div class="platforms">
+          <article class="platform" data-sistema="windows">
+            <h3>Windows</h3>
+            <a class="button button-primary" href="https://github.com/obreve/rubra/releases/latest/download/rubra-windows-x64-setup.exe">Instalador (64 bits)</a>
+            <div class="platform-links">
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-windows-x86-setup.exe">Instalador 32 bits</a>
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-windows-x64.zip">Portátil 64 bits (.zip)</a>
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-windows-x86.zip">Portátil 32 bits (.zip)</a>
+            </div>
+          </article>
+
+          <article class="platform" data-sistema="macos">
+            <h3>macOS</h3>
+            <p>Intel e Apple Silicon. No Terminal:</p>
+            <div class="command">
+              <code>curl -fsSL https://github.com/obreve/rubra/releases/latest/download/instalar.sh | sh</code>
+              <button class="copy-command" type="button">Copiar</button>
+            </div>
+            <div class="platform-links">
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-macos-universal.tar.gz">Arquivo .tar.gz</a>
+            </div>
+          </article>
+
+          <article class="platform" data-sistema="linux">
+            <h3>Linux</h3>
+            <p>x64 e ARM64. No terminal:</p>
+            <div class="command">
+              <code>curl -fsSL https://github.com/obreve/rubra/releases/latest/download/instalar.sh | sh</code>
+              <button class="copy-command" type="button">Copiar</button>
+            </div>
+            <div class="platform-links">
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-linux-x64.tar.gz">x64 (.tar.gz)</a>
+              <a href="https://github.com/obreve/rubra/releases/latest/download/rubra-linux-arm64.tar.gz">ARM64 (.tar.gz)</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="download-footer">
+          <a href="manual/manual.html">Manual da linguagem</a>
+          <a href="https://github.com/obreve/rubra">Código-fonte no GitHub</a>
+          <span>Licença MIT ou Apache-2.0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-symbol small">{R}</span>
+        <div>
+          <strong>Rubra</strong>
+          <span>Linguagem de programação educacional em português brasileiro. Código aberto.</span>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="manual/manual.html">Manual</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/obreve/rubra">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

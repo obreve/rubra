@@ -1,0 +1,8 @@
+rotina cumprimentar requer (texto nome) {
+
+    mostre "Olá, " + nome
+}
+
+texto pessoa <- pergunte "Qual é seu nome?"
+
+cumprimentar(pessoa)

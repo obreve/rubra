@@ -1,0 +1,9 @@
+inteiro idade <- pergunte "Qual é sua idade?"
+logico possuiDocumento <- pergunte "Possui documento? Responda sim ou não."
+
+se idade >= 18 e possuiDocumento {
+    mostre "Entrada permitida"
+}
+caso contrario {
+    mostre "Entrada não permitida"
+}

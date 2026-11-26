@@ -1,0 +1,11 @@
+texto nome <- pergunte "Qual é seu nome?"
+inteiro idade <- pergunte "Qual é sua idade?"
+
+mostre "Olá, " + nome
+
+se idade >= 18 {
+    mostre "Você é maior de idade"
+}
+caso contrario {
+    mostre "Você é menor de idade"
+}

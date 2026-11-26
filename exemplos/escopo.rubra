@@ -1,0 +1,19 @@
+inteiro numero <- 100
+
+
+rotina testar {
+
+    inteiro numero <- 10
+
+    mostre "Dentro da rotina:"
+    mostre numero
+}
+
+
+mostre "Antes:"
+mostre numero
+
+testar()
+
+mostre "Depois:"
+mostre numero

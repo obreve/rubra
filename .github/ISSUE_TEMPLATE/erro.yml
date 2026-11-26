@@ -1,0 +1,45 @@
+name: Relatar um erro
+description: Algo não funcionou como esperado.
+labels: ["erro"]
+body:
+  - type: textarea
+    id: programa
+    attributes:
+      label: Programa
+      description: O menor programa .rubra que mostra o problema.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: Copie a mensagem de erro inteira, se houver.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      description: Resultado de `rubra --versao`.
+      placeholder: Rubra 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Windows 64 bits
+        - Windows 32 bits
+        - macOS
+        - Linux
+    validations:
+      required: true

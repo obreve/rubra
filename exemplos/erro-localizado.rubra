@@ -1,0 +1,4 @@
+inteiro a <- 10
+inteiro b <- 0
+
+mostre a / b

@@ -1,0 +1,181 @@
+// ========================================================
+// RUBRA
+// Programa final de integração
+// ========================================================
+
+
+funcao calcularMedia requer (lista notas) resulta em real {
+    real soma <- 0
+
+    para cada nota em notas {
+        soma <- soma + nota
+    }
+
+    devolva soma / tamanho(notas)
+}
+
+
+funcao dobrarNotas requer (lista notas) resulta em lista real {
+    lista real resultado
+
+    para cada nota em notas {
+        adicione nota * 2 em resultado
+    }
+
+    devolva resultado
+}
+
+
+rotina mostrarResultado requer (
+    texto aluno;
+    real media
+) {
+    mostre "Aluno:"
+    mostre aluno
+
+    mostre "Média:"
+    mostre media
+
+    se media >= 7 {
+        mostre "Aprovado"
+    }
+    caso media >= 5 {
+        mostre "Recuperação"
+    }
+    caso contrario {
+        mostre "Reprovado"
+    }
+}
+
+
+// --------------------------------------------------------
+// Dados
+// --------------------------------------------------------
+
+lista texto alunos <- [
+    "Ana";
+    "Bruno";
+    "Carlos"
+]
+
+lista real notas <- [
+    8,0;
+    7,0;
+    9,0
+]
+
+
+// --------------------------------------------------------
+// Cálculo
+// --------------------------------------------------------
+
+real media <- calcularMedia(notas)
+
+mostrarResultado(
+    alunos[1];
+    media
+)
+
+
+// --------------------------------------------------------
+// Percurso
+// --------------------------------------------------------
+
+mostre "Notas:"
+
+para cada nota em notas {
+    mostre nota
+}
+
+
+// --------------------------------------------------------
+// Função retornando lista
+// --------------------------------------------------------
+
+lista real notasDobradas <- dobrarNotas(notas)
+
+mostre "Notas dobradas:"
+mostre notasDobradas
+
+mostre "Notas originais:"
+mostre notas
+
+
+// --------------------------------------------------------
+// Alterações dinâmicas
+// --------------------------------------------------------
+
+adicione 10,0 em notas
+insira 6,0 na posicao 2 de notas
+
+mostre "Depois das inserções:"
+mostre notas
+
+remova notas[1]
+
+mostre "Depois da remoção:"
+mostre notas
+
+mostre "Quantidade de notas:"
+mostre tamanho(notas)
+
+
+// --------------------------------------------------------
+// Índices iniciando em 1
+// --------------------------------------------------------
+
+mostre "Primeira nota:"
+mostre notas[1]
+
+
+// --------------------------------------------------------
+// Laço contando
+// --------------------------------------------------------
+
+mostre "Percorrendo por posição:"
+
+contando i de 1 ate tamanho(notas) {
+    mostre notas[i]
+}
+
+
+// --------------------------------------------------------
+// enquanto
+// --------------------------------------------------------
+
+inteiro contador <- 1
+
+mostre "Enquanto:"
+
+enquanto contador <= 3 {
+    mostre contador
+
+    contador <- contador + 1
+}
+
+
+// --------------------------------------------------------
+// repita
+// --------------------------------------------------------
+
+inteiro tentativa <- 1
+
+mostre "Repita:"
+
+repita {
+    mostre tentativa
+
+    tentativa <- tentativa + 1
+} ate que tentativa > 3
+
+
+// --------------------------------------------------------
+// Operadores lógicos
+// --------------------------------------------------------
+
+logico aprovado <- media >= 7
+logico possuiNotas <- tamanho(notas) > 0
+
+se aprovado e possuiNotas {
+    mostre "Resultado final válido"
+}

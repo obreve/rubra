@@ -1,0 +1,8 @@
+rotina mostrarTitulo {
+
+    mostre "===================="
+    mostre "      RUBRA"
+    mostre "===================="
+}
+
+mostrarTitulo()

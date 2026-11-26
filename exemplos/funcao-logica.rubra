@@ -1,0 +1,17 @@
+funcao ehPar requer (inteiro numero) resulta em logico {
+
+    devolva numero % 2 = 0
+}
+
+
+inteiro numero <- pergunte "Digite um número:"
+
+
+se ehPar(numero) {
+
+    mostre "O número é par"
+}
+caso contrario {
+
+    mostre "O número é ímpar"
+}

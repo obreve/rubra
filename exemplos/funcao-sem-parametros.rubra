@@ -1,0 +1,7 @@
+funcao obterVersao resulta em texto {
+
+    devolva "Rubra 0.1"
+}
+
+
+mostre obterVersao()

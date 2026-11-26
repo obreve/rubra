@@ -1,0 +1,12 @@
+texto nome <- "Ana"
+inteiro idade <- 16
+real media <- 8,5
+logico aprovado <- verdadeiro
+
+mostre "Aluno: {nome} Idade: {idade}"
+mostre "Nome: {nome} | Idade: {idade} | Média: {media} | Aprovado: {aprovado}"
+mostre "{nome} aparece novamente: {nome}"
+
+idade <- 17
+
+mostre "Agora {nome} tem {idade} anos."

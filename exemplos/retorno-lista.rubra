@@ -1,0 +1,30 @@
+funcao dobrar requer (lista numeros) resulta em lista inteiro {
+    lista inteiro resultado
+
+    contando i de 1 ate tamanho(numeros) {
+        adicione numeros[i] * 2 em resultado
+    }
+
+    devolva resultado
+}
+
+
+lista inteiro numeros <- [
+    10;
+    20;
+    30;
+    40
+]
+
+
+lista inteiro dobrados <- dobrar(numeros)
+
+
+mostre "Original:"
+mostre numeros
+
+mostre "Dobro:"
+mostre dobrados
+
+mostre "Quantidade:"
+mostre tamanho(dobrados)

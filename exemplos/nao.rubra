@@ -1,0 +1,8 @@
+logico bloqueado <- pergunte "Usuário está bloqueado? Responda sim ou não."
+
+se nao bloqueado {
+    mostre "Acesso permitido"
+}
+caso contrario {
+    mostre "Acesso bloqueado"
+}

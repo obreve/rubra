@@ -1,0 +1,15 @@
+inteiro a <- 10
+inteiro b <- 5
+
+inteiro soma <- a + b
+inteiro diferenca <- a - b
+inteiro produto <- a * b
+real divisao <- a / b
+
+inteiro resultado <- 10 + 5 * 2
+
+mostre soma
+mostre diferenca
+mostre produto
+mostre divisao
+mostre resultado

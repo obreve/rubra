@@ -1,0 +1,15 @@
+funcao somar requer (inteiro a; inteiro b) resulta em inteiro {
+
+    devolva a + b
+}
+
+
+funcao dobro requer (inteiro numero) resulta em inteiro {
+
+    devolva numero * 2
+}
+
+
+inteiro resultado <- dobro(somar(10; 5))
+
+mostre resultado

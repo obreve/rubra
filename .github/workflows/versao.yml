@@ -1,0 +1,202 @@
+# Publica uma versão da Rubra para todas as plataformas.
+#
+# Para lançar uma versão (veja docs/lancamento.md):
+#   1. ajuste "version" no Cargo.toml (ex.: 0.2.0) e registre as mudanças no CHANGELOG.md;
+#   2. git tag v0.2.0
+#   3. git push origin v0.2.0
+#
+# Os arquivos têm nomes fixos (sem o número da versão). Assim, os links
+#   https://github.com/obreve/rubra/releases/latest/download/<arquivo>
+# do site e do README sempre apontam para a versão mais recente.
+#
+# Tags com sufixo (-alpha, -beta, -rc) são publicadas como pré-lançamento
+# e não substituem a versão mais recente.
+name: Versão
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  conferir:
+    name: Conferir versão
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A tag deve ser igual à versão do Cargo.toml
+        run: |
+          versao=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+          if [ "v$versao" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag $GITHUB_REF_NAME não corresponde à versão $versao do Cargo.toml."
+            exit 1
+          fi
+
+  windows:
+    name: Windows ${{ matrix.arquitetura }}
+    needs: conferir
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arquitetura: x64
+            alvo: x86_64-pc-windows-msvc
+          - arquitetura: x86
+            alvo: i686-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.alvo }}
+
+      - name: Instalar o Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Compilar, testar e gerar o instalador
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Alvo ${{ matrix.alvo }} -Arquitetura ${{ matrix.arquitetura }} -NomeFixo
+
+      - name: Montar o zip portátil
+        shell: pwsh
+        run: |
+          $pasta = "rubra-windows-${{ matrix.arquitetura }}"
+          New-Item -ItemType Directory -Force $pasta | Out-Null
+          Copy-Item target/${{ matrix.alvo }}/release/rubra.exe, README.md, CHANGELOG.md, LICENSE-MIT, LICENSE-APACHE, NOTICE $pasta/
+          Copy-Item -Recurse exemplos $pasta/
+          Compress-Archive -Path $pasta -DestinationPath "$pasta.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arquitetura }}
+          path: |
+            release/installer/rubra-windows-${{ matrix.arquitetura }}-setup.exe
+            rubra-windows-${{ matrix.arquitetura }}.zip
+
+  macos:
+    name: macOS universal (Intel e Apple Silicon)
+    needs: conferir
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin, aarch64-apple-darwin
+
+      - name: Testar
+        run: cargo test --release
+
+      - name: Compilar para os dois processadores
+        run: |
+          cargo build --release --target aarch64-apple-darwin
+          cargo build --release --target x86_64-apple-darwin
+
+      - name: Juntar num executável universal
+        run: |
+          pasta=rubra-macos-universal
+          mkdir -p "$pasta"
+          lipo -create -output "$pasta/rubra" \
+            target/aarch64-apple-darwin/release/rubra \
+            target/x86_64-apple-darwin/release/rubra
+          # Assinatura ad-hoc: obrigatória para rodar em Apple Silicon.
+          codesign --force --sign - "$pasta/rubra"
+          lipo -info "$pasta/rubra"
+          cp README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE NOTICE "$pasta/"
+          cp -R exemplos "$pasta/"
+          tar -czf "$pasta.tar.gz" "$pasta"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-universal
+          path: rubra-macos-universal.tar.gz
+
+  linux:
+    name: Linux ${{ matrix.arquitetura }}
+    needs: conferir
+    runs-on: ${{ matrix.maquina }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arquitetura: x64
+            maquina: ubuntu-latest
+            alvo: x86_64-unknown-linux-musl
+          - arquitetura: arm64
+            maquina: ubuntu-24.04-arm
+            alvo: aarch64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.alvo }}
+
+      # musl gera um executável estático, que roda em qualquer distribuição Linux.
+      - name: Instalar o musl
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Testar e compilar
+        run: |
+          cargo test --release
+          cargo build --release --target ${{ matrix.alvo }}
+
+      - name: Empacotar
+        run: |
+          pasta=rubra-linux-${{ matrix.arquitetura }}
+          mkdir -p "$pasta"
+          cp target/${{ matrix.alvo }}/release/rubra README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE NOTICE "$pasta/"
+          cp -r exemplos "$pasta/"
+          tar -czf "$pasta.tar.gz" "$pasta"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arquitetura }}
+          path: rubra-linux-${{ matrix.arquitetura }}.tar.gz
+
+  publicar:
+    name: Publicar a versão
+    needs: [windows, macos, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefatos
+          merge-multiple: true
+
+      - name: Reunir arquivos e somas de verificação
+        run: |
+          mkdir publicar
+          find artefatos -type f \( -name '*.exe' -o -name '*.zip' -o -name '*.tar.gz' \) -exec cp {} publicar/ \;
+          cp scripts/instalar.sh publicar/
+          cd publicar
+          sha256sum * > SHA256SUMS.txt
+          ls -la
+
+      - name: Notas da versão (do CHANGELOG.md)
+        run: |
+          versao="${GITHUB_REF_NAME#v}"
+          awk -v v="$versao" '
+            $0 ~ "^## \\[" v "\\]" { dentro = 1; next }
+            dentro && /^## \[/ { exit }
+            dentro { print }
+          ' CHANGELOG.md > notas.md
+          {
+            echo
+            echo "## Instalação"
+            echo
+            echo "- **Windows:** baixe \`rubra-windows-x64-setup.exe\` (ou \`x86\` para Windows de 32 bits)."
+            echo "- **macOS e Linux:** \`curl -fsSL https://github.com/obreve/rubra/releases/latest/download/instalar.sh | sh\`"
+            echo
+            echo "Manual: https://obreve.tec.br/rubra/manual/manual.html"
+          } >> notas.md
+          cat notas.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Rubra ${{ github.ref_name }}
+          body_path: notas.md
+          files: publicar/*
+          prerelease: ${{ contains(github.ref_name, '-') }}

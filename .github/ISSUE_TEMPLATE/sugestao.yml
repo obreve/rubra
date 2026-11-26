@@ -1,0 +1,21 @@
+name: Sugerir uma melhoria
+description: Uma ideia para a linguagem, as mensagens de erro, o manual ou as ferramentas.
+labels: ["sugestão"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Sugestão
+      description: O que você gostaria que a Rubra fizesse?
+    validations:
+      required: true
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo
+      description: Se for uma mudança na linguagem, mostre como ficaria um programa.
+      render: text
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que isso ajuda quem está aprendendo?

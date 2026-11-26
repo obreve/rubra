@@ -1,0 +1,9 @@
+inteiro idade <- pergunte "Qual é sua idade?"
+logico estudante <- pergunte "Você é estudante? Responda sim ou não."
+
+se idade < 18 ou estudante {
+    mostre "Possui direito ao desconto"
+}
+caso contrario {
+    mostre "Não possui direito ao desconto"
+}

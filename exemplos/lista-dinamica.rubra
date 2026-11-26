@@ -1,0 +1,32 @@
+lista inteiro numeros <- [10; 20; 30]
+
+mostre "Inicial:"
+mostre numeros
+
+
+adicione 40 em numeros
+
+mostre "40 adicionado ao final:"
+mostre numeros
+
+
+insira 15 na posicao 2 de numeros
+
+mostre "15 inserido na posição 2:"
+mostre numeros
+
+
+remova numeros[3]
+
+mostre "Posição 3 removida:"
+mostre numeros
+
+
+insira 99 na posicao tamanho(numeros) + 1 de numeros
+
+mostre "99 inserido depois do último:"
+mostre numeros
+
+
+mostre "Tamanho final:"
+mostre tamanho(numeros)

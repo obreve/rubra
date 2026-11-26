@@ -1,0 +1,15 @@
+rotina mostrarAlunos requer (lista alunos) {
+    mostre "Alunos:"
+
+    contando i de 1 ate tamanho(alunos) {
+        mostre alunos[i]
+    }
+}
+
+lista texto turma <- [
+    "Ana";
+    "Bruno";
+    "Carlos"
+]
+
+mostrarAlunos(turma)

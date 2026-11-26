@@ -1,0 +1,13 @@
+inteiro numero
+
+numero <- pergunte "Digite um número:"
+
+mostre "Você digitou:"
+mostre numero
+
+se numero > 10 {
+    mostre "O número é maior que 10"
+}
+caso contrario {
+    mostre "O número é 10 ou menor"
+}

@@ -1,0 +1,13 @@
+funcao somar requer (inteiro a; inteiro b) resulta em inteiro {
+
+    devolva a + b
+}
+
+
+inteiro resultado <- somar(10; 20)
+
+mostre "Resultado:"
+mostre resultado
+
+mostre "Outra soma:"
+mostre somar(7; 8)

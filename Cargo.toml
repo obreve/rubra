@@ -1,0 +1,30 @@
+[package]
+name = "rubra"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Rubra: linguagem de programação educacional em português brasileiro"
+authors = ["Márcio Jesus de Morais"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/obreve/rubra"
+homepage = "https://obreve.tec.br/rubra/"
+readme = "README.md"
+keywords = ["linguagem", "educacao", "portugues", "interpretador", "algoritmos"]
+categories = ["compilers", "command-line-utilities"]
+exclude = ["site/", ".github/", "installer/", "scripts/"]
+
+[lib]
+name = "rubra"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rubra"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

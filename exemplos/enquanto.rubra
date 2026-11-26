@@ -1,0 +1,8 @@
+inteiro numero <- 1
+
+enquanto numero <= 10 {
+
+    mostre numero
+
+    numero <- numero + 1
+}

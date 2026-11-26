@@ -1,0 +1,13 @@
+funcao maior requer (inteiro a; inteiro b) resulta em inteiro {
+
+    se a > b {
+
+        devolva a
+    }
+
+    devolva b
+}
+
+
+mostre maior(30; 20)
+mostre maior(5; 18)

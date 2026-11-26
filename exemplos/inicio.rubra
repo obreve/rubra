@@ -1,0 +1,14 @@
+// Primeiro programa Rubra
+
+inteiro soma <- 0
+
+contando i de 1 ate 10 {
+    soma <- soma + i
+}
+
+se soma > 20 {
+    mostre "A soma passou de 20"
+}
+caso contrario {
+    mostre "A soma não passou de 20"
+}

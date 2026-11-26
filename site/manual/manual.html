@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual da linguagem de programação educacional Rubra 0.1.0">
+  <title>Rubra 0.1.0 — Manual da Linguagem</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="/rubra/index.html" aria-label="Rubra">
+          <span class="brand-symbol">{R}</span>
+          <span class="brand-text">
+            <strong>Rubra</strong>
+            <small>Manual da linguagem</small>
+          </span>
+        </a>
+
+        <button
+          class="icon-button"
+          id="themeToggle"
+          type="button"
+          aria-label="Alternar tema"
+          title="Alternar tema"
+        >☾</button>
+      </div>
+
+      <div class="version-row">
+        <span>Versão 0.1.0</span>
+        <a href="../index.html#download">Download</a>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        id="search"
+        class="search"
+        type="search"
+        placeholder="Pesquisar no manual..."
+        autocomplete="off"
+        aria-label="Pesquisar no manual"
+      >
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-group-title">Começando</div>
+      <a href="#introducao">Introdução</a><a href="#executando">Executando programas</a><a href="#mostre">Saída com mostre</a><a href="#comentarios">Comentários</a>
+      <div class="nav-group-title">Fundamentos</div>
+      <a href="#tipos">Tipos de dados</a><a href="#variaveis">Variáveis</a><a href="#numeros-brasileiros">Números brasileiros</a><a href="#interpolacao">Interpolação</a><a href="#operadores">Operadores</a><a href="#entrada">Entrada com pergunte</a>
+      <div class="nav-group-title">Controle</div>
+      <a href="#condicoes">Condições</a><a href="#contando">contando</a><a href="#enquanto">enquanto</a><a href="#repita">repita ... ate que</a>
+      <div class="nav-group-title">Coleções</div>
+      <a href="#listas">Listas</a><a href="#listas-operacoes">Operações em listas</a><a href="#para-cada">para cada</a>
+      <div class="nav-group-title">Organização</div>
+      <a href="#rotinas">Rotinas</a><a href="#funcoes">Funções</a><a href="#recursividade">Recursividade</a><a href="#escopo">Escopo</a>
+      <div class="nav-group-title">Referência</div>
+      <a href="#erros">Mensagens de erro</a><a href="#referencia">Referência rápida</a>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="main">
+    <div class="mobile-bar">
+      <button class="icon-button" id="menuToggle" type="button" aria-label="Abrir menu">☰</button>
+
+      <a class="mobile-brand" href="/rubra/" aria-label="Rubra">
+        <span class="brand-symbol mobile-symbol">{R}</span>
+        <span>Rubra</span>
+      </a>
+
+      <button class="icon-button" id="mobileThemeToggle" type="button" aria-label="Alternar tema">☾</button>
+    </div>
+    <div class="content">
+      <header class="hero">
+        <span class="version-badge">Rubra 0.1.0</span>
+        <span class="eyebrow">Manual da linguagem</span>
+        <h2>Referência da Rubra</h2>
+        <p>
+          Sintaxe, estruturas, tipos, listas, rotinas, funções e recursos da linguagem
+          de programação educacional em português brasileiro.
+        </p>
+
+        <div class="hero-links">
+          <a href="/rubra">Página da Rubra</a>
+          <a href="../index.html#download">Baixar a Rubra</a><a href="https://github.com/obreve/rubra">Código no GitHub</a>
+        </div>
+      </header>
+
+      <section id="introducao" data-title="introdução rubra linguagem português brasileiro">
+        <h2 class="section-title">Introdução</h2><p class="lead">A Rubra foi criada para ensinar fundamentos de programação usando uma sintaxe próxima do português brasileiro, sem esconder conceitos importantes.</p>
+        <div class="code-block"><div class="code-head"><span>primeiro.rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>texto nome &lt;- "Ana"
+inteiro idade &lt;- 16
+real media &lt;- 8,5
+
+mostre "Aluno: {nome} | Idade: {idade} | Média: {media}"</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>Aluno: Ana | Idade: 16 | Média: 8,5</code></pre></div>
+        <div class="note"><strong>Convenção:</strong> números reais usam vírgula decimal. Quando vários valores precisam ser separados, a Rubra usa <code>;</code>.</div>
+      </section>
+
+      <section id="executando" data-title="executando programas terminal verificar versão ajuda arquivo">
+        <h2 class="section-title">Executando programas</h2><p>Os arquivos da Rubra usam a extensão <code>.rubra</code>.</p>
+        <h3>Executar</h3><div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copiar</button></div><pre><code>rubra programa.rubra</code></pre></div>
+        <h3>Verificar sem executar</h3><p>Procura erros de sintaxe e de tipo sem executar o programa. A mesma verificação acontece antes de toda execução: um erro aparece antes de qualquer <code>mostre</code> ou <code>pergunte</code>.</p><div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copiar</button></div><pre><code>rubra --verificar programa.rubra</code></pre></div>
+        <h3>Versão e ajuda</h3><div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copiar</button></div><pre><code>rubra --versao
+rubra --ajuda</code></pre></div>
+      </section>
+
+      <section id="mostre" data-title="mostre saída imprimir apresentar dados">
+        <h2 class="section-title">Saída com <code>mostre</code></h2><p class="lead"><code>mostre</code> apresenta um valor no terminal.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>mostre "Olá, mundo!"
+mostre 10
+mostre 8,5
+mostre verdadeiro</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>Olá, mundo!
+10
+8,5
+verdadeiro</code></pre></div>
+      </section>
+
+      <section id="comentarios" data-title="comentários comentário duas barras">
+        <h2 class="section-title">Comentários</h2><p>Comentários começam com <code>//</code>.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>// Este é um comentário
+inteiro idade &lt;- 16
+
+// Mostra a idade
+mostre idade</code></pre></div>
+      </section>
+
+      <section id="tipos" data-title="tipos dados inteiro real texto logico verdadeiro falso">
+        <h2 class="section-title">Tipos de dados</h2><p class="lead">A Rubra possui quatro tipos escalares básicos.</p>
+        <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Uso</th><th>Exemplo</th></tr></thead><tbody>
+          <tr><td><code>inteiro</code></td><td>Número sem parte decimal</td><td><code>inteiro idade &lt;- 16</code></td></tr>
+          <tr><td><code>real</code></td><td>Número com parte decimal</td><td><code>real media &lt;- 8,5</code></td></tr>
+          <tr><td><code>texto</code></td><td>Palavras e frases</td><td><code>texto nome &lt;- "Ana"</code></td></tr>
+          <tr><td><code>logico</code></td><td>Verdadeiro ou falso</td><td><code>logico ativo &lt;- verdadeiro</code></td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section id="variaveis" data-title="variáveis declaração atribuição recebe seta valor">
+        <h2 class="section-title">Variáveis e atribuição</h2><p>Uma variável possui tipo, nome e valor. A atribuição usa <code>&lt;-</code>.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro pontos &lt;- 10
+mostre "Pontos: {pontos}"
+
+pontos &lt;- 20
+mostre "Pontos: {pontos}"</code></pre></div>
+        <div class="note"><strong>Não confunda:</strong> <code>&lt;-</code> atribui um valor; <code>=</code> compara igualdade.</div>
+        <h3>Nomes</h3><p>Nomes de variáveis, listas, rotinas e funções usam letras sem acento, números e <code>_</code>, começando por letra ou <code>_</code>. Maiúsculas e minúsculas fazem diferença: <code>media</code> e <code>Media</code> são nomes diferentes. Nas palavras da linguagem, o acento é opcional: <code>não</code> e <code>nao</code> são iguais.</p>
+        <div class="code-block"><div class="code-head"><span>Nomes</span><button class="copy" type="button">Copiar</button></div><pre><code>real media &lt;- 8,5        // correto
+inteiro proximaIdade &lt;- 17
+// real média &lt;- 8,5    // erro: nomes não podem ter acento</code></pre></div>
+      </section>
+
+      <section id="numeros-brasileiros" data-title="números brasileiros vírgula decimal ponto e vírgula separador">
+        <h2 class="section-title">Números no padrão brasileiro</h2><p class="lead">A Rubra usa vírgula como separador decimal. Ponto decimal não faz parte da sintaxe.</p>
+        <div class="grid"><div class="card"><h3>Correto</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>real nota &lt;- 8,5
+real pi &lt;- 3,14159</code></pre></div></div><div class="card"><h3>Incorreto</h3><div class="code-block"><div class="code-head"><span>Não use</span><button class="copy" type="button">Copiar</button></div><pre><code>real nota &lt;- 8.5
+real pi &lt;- 3.14159</code></pre></div></div></div>
+        <p>Parâmetros, argumentos e elementos de listas são separados por <code>;</code>.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista real notas &lt;- [7,5; 8,75; 9,25]
+
+funcao somar requer (real a; real b) resulta em real {
+    devolva a + b
+}
+
+real resultado &lt;- somar(10,5; 20,75)</code></pre></div>
+      </section>
+
+      <section id="interpolacao" data-title="interpolação texto chaves variável string">
+        <h2 class="section-title">Interpolação de texto</h2><p>Insira uma variável em um texto usando seu nome entre chaves.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>texto nome &lt;- "Ana"
+inteiro idade &lt;- 16
+real media &lt;- 8,5
+
+mostre "Aluno: {nome} | Idade: {idade} | Média: {media}"</code></pre></div>
+        <p>Para chaves literais, use chaves duplas:</p><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>texto nome &lt;- "Ana"
+mostre "Use {{nome}} para mostrar {nome}."</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>Use {nome} para mostrar Ana.</code></pre></div>
+        <div class="note"><strong>Regra:</strong> dentro de <code>{ }</code> é permitido somente o nome de uma variável. <code>{idade + 1}</code> não é válido.</div>
+      </section>
+
+      <section id="operadores" data-title="operadores aritméticos comparação lógicos soma subtração multiplicação divisão resto e ou nao">
+        <h2 class="section-title">Operadores</h2>
+        <h3>Aritméticos</h3><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Operação</th></tr></thead><tbody><tr><td><code>+</code></td><td>Soma</td></tr><tr><td><code>-</code></td><td>Subtração</td></tr><tr><td><code>*</code></td><td>Multiplicação</td></tr><tr><td><code>/</code></td><td>Divisão (o resultado é sempre real)</td></tr><tr><td><code>div</code></td><td>Divisão inteira (só com inteiros)</td></tr><tr><td><code>%</code></td><td>Resto da divisão</td></tr></tbody></table></div>
+        <h3>Comparação</h3><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significado</th></tr></thead><tbody><tr><td><code>=</code></td><td>Igual</td></tr><tr><td><code>!=</code></td><td>Diferente</td></tr><tr><td><code>&gt;</code></td><td>Maior</td></tr><tr><td><code>&lt;</code></td><td>Menor</td></tr><tr><td><code>&gt;=</code></td><td>Maior ou igual</td></tr><tr><td><code>&lt;=</code></td><td>Menor ou igual</td></tr></tbody></table></div>
+        <h3>Lógicos</h3><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significado</th></tr></thead><tbody><tr><td><code>e</code></td><td>As duas condições devem ser verdadeiras</td></tr><tr><td><code>ou</code></td><td>Pelo menos uma condição deve ser verdadeira</td></tr><tr><td><code>nao</code> / <code>não</code></td><td>Inverte um valor lógico</td></tr></tbody></table></div>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro idade &lt;- 16
+logico faixa &lt;- idade &gt;= 12 e idade &lt;= 17
+mostre "Está na faixa: {faixa}"</code></pre></div>
+        <h3>Divisão real e divisão inteira</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>mostre 7 / 2      // 3,5
+mostre 7 div 2    // 3
+mostre 7 % 2      // 1
+
+inteiro metade &lt;- 10 div 2</code></pre></div>
+        <div class="note"><strong>Atenção:</strong> <code>inteiro x &lt;- 7 / 2</code> é um erro, porque <code>/</code> sempre resulta em real. Use <code>div</code> para guardar o resultado em um inteiro.</div>
+        <div class="note"><strong>Comparações:</strong> os dois lados de <code>=</code> e <code>!=</code> precisam ser do mesmo tipo (inteiro e real podem ser comparados entre si). Para verificar uma faixa, junte duas comparações com <code>e</code>: <code>1 &lt; x e x &lt; 5</code>. O <code>nao</code> vale para a comparação inteira: <code>nao idade &gt; 18</code> é o mesmo que <code>nao (idade &gt; 18)</code>.</div>
+      </section>
+
+      <section id="entrada" data-title="entrada pergunte teclado usuário ler real inteiro texto lógico">
+        <h2 class="section-title">Entrada com <code>pergunte</code></h2><p><code>pergunte</code> lê um valor digitado pelo usuário. O tipo da variável determina como a entrada será interpretada.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>texto nome &lt;- pergunte "Nome:"
+inteiro idade &lt;- pergunte "Idade:"
+real media &lt;- pergunte "Média:"
+logico ativo &lt;- pergunte "Está ativo?"
+
+mostre "Aluno: {nome} | Idade: {idade} | Média: {media} | Ativo: {ativo}"</code></pre></div>
+        <div class="note">Para reais, digite <code>8,5</code>. Para lógicos, podem ser usados <code>verdadeiro</code>, <code>falso</code>, <code>sim</code>, <code>não</code> ou <code>nao</code>.</div>
+      </section>
+
+      <section id="condicoes" data-title="condições se caso contrario decisão alternativa">
+        <h2 class="section-title">Condições</h2><p class="lead">Use <code>se</code>, <code>caso</code> e <code>caso contrario</code> para decisões.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>real media &lt;- 6,5
+
+se media &gt;= 7 {
+    mostre "Aprovado"
+}
+caso media &gt;= 5 {
+    mostre "Recuperação"
+}
+caso contrario {
+    mostre "Reprovado"
+}</code></pre></div>
+        <div class="note"><strong>Atenção:</strong> a Rubra não usa <code>senao</code>. A alternativa final é <code>caso contrario</code>.</div>
+      </section>
+
+      <section id="contando" data-title="contando laço repetição crescente decrescente de ate">
+        <h2 class="section-title">Laço <code>contando</code></h2><p>Use quando a faixa de repetição é conhecida.</p>
+        <div class="code-block"><div class="code-head"><span>Crescente</span><button class="copy" type="button">Copiar</button></div><pre><code>contando i de 1 ate 5 {
+    mostre "Valor: {i}"
+}</code></pre></div>
+        <div class="code-block"><div class="code-head"><span>Decrescente</span><button class="copy" type="button">Copiar</button></div><pre><code>contando i de 5 ate 1 decrescendo {
+    mostre "Valor: {i}"
+}</code></pre></div>
+        <div class="note">Sem <code>decrescendo</code>, o <code>contando</code> sempre sobe. Se o valor inicial for maior que o final, o bloco não executa nenhuma vez. Assim, <code>contando i de 1 ate tamanho(lista)</code> funciona corretamente mesmo com a lista vazia.</div>
+      </section>
+
+      <section id="enquanto" data-title="enquanto laço repetição condição">
+        <h2 class="section-title">Laço <code>enquanto</code></h2><p>Repete o bloco enquanto a condição for verdadeira.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro contador &lt;- 1
+
+enquanto contador &lt;= 5 {
+    mostre "Contador: {contador}"
+    contador &lt;- contador + 1
+}</code></pre></div>
+      </section>
+
+      <section id="repita" data-title="repita ate que laço pós teste repetição">
+        <h2 class="section-title"><code>repita ... ate que</code></h2><p>O bloco é executado pelo menos uma vez.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro numero &lt;- 1
+
+repita {
+    mostre "Número: {numero}"
+    numero &lt;- numero + 1
+} ate que numero &gt; 5</code></pre></div>
+      </section>
+
+      <section id="listas" data-title="listas vetor coleção índice um tipada inteiro real texto logico">
+        <h2 class="section-title">Listas</h2><p class="lead">Listas armazenam vários valores do mesmo tipo. Os índices começam em <strong>1</strong>.</p>
+        <div class="code-block"><div class="code-head"><span>Declaração</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros &lt;- [10; 20; 30]
+lista real notas &lt;- [7,5; 8,75; 9,25]
+lista texto nomes &lt;- ["Ana"; "Bruno"; "Carlos"]
+lista logico estados &lt;- [verdadeiro; falso; verdadeiro]</code></pre></div>
+        <h3>Lista vazia</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros
+lista texto nomes</code></pre></div>
+        <h3>Acesso por índice</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista texto nomes &lt;- ["Ana"; "Bruno"; "Carlos"]
+mostre nomes[1]
+mostre nomes[2]</code></pre></div>
+        <h3>Substituição</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros &lt;- [10; 20; 30]
+numeros[2] &lt;- 99
+mostre numeros</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>[10; 99; 30]</code></pre></div>
+      </section>
+
+      <section id="listas-operacoes" data-title="tamanho adicione remova lista posição inserir excluir">
+        <h2 class="section-title">Operações em listas</h2>
+        <h3><code>tamanho</code></h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros &lt;- [10; 20; 30]
+inteiro quantidade &lt;- tamanho(numeros)
+mostre "Quantidade: {quantidade}"</code></pre></div>
+        <h3><code>adicione</code> e <code>insira</code></h3><div class="code-block"><div class="code-head"><span>No final</span><button class="copy" type="button">Copiar</button></div><pre><code>lista texto nomes &lt;- ["Ana"; "Bruno"]
+adicione "Carlos" em nomes
+mostre nomes</code></pre></div>
+        <div class="code-block"><div class="code-head"><span>Em uma posição</span><button class="copy" type="button">Copiar</button></div><pre><code>lista texto nomes &lt;- ["Ana"; "Carlos"]
+insira "Bruno" na posicao 2 de nomes
+mostre nomes</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>["Ana"; "Bruno"; "Carlos"]</code></pre></div>
+        <div class="note"><code>adicione</code> coloca o valor sempre no final. <code>insira</code> coloca na posição indicada e desloca os demais. A posição pode ir de 1 até o tamanho da lista mais 1.</div>
+        <h3><code>remova</code></h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros &lt;- [10; 20; 30]
+remova numeros[2]
+mostre numeros</code></pre></div>
+      </section>
+
+      <section id="para-cada" data-title="para cada percorrer lista repetição">
+        <h2 class="section-title"><code>para cada</code></h2><p>Percorre os elementos de uma lista.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>lista texto alunos &lt;- ["Ana"; "Bruno"; "Carlos"]
+
+para cada aluno em alunos {
+    mostre "Aluno: {aluno}"
+}</code></pre></div>
+        <div class="note">A variável de <code>para cada</code> recebe uma cópia do elemento. Alterá-la não modifica diretamente a lista original.</div>
+      </section>
+
+      <section id="rotinas" data-title="rotina procedimento parâmetros requer chamada">
+        <h2 class="section-title">Rotinas</h2><p class="lead">Rotinas agrupam instruções e podem receber parâmetros. Não devolvem valores.</p>
+        <div class="code-block"><div class="code-head"><span>Rotina</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina saudacao requer (texto nome) {
+    mostre "Olá, {nome}!"
+}
+
+saudacao("Ana")</code></pre></div>
+        <h3>Vários parâmetros</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina mostrarAluno requer (texto nome; inteiro idade; real media) {
+    mostre "{nome} | {idade} anos | Média {media}"
+}
+
+mostrarAluno("Ana"; 16; 8,5)</code></pre></div>
+        <h3>Parâmetro de lista</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina mostrarItens requer (lista itens) {
+    para cada item em itens {
+        mostre item
+    }
+}
+
+lista texto nomes &lt;- ["Ana"; "Bruno"]
+mostrarItens(nomes)</code></pre></div>
+        <div class="note">Em parâmetros, escreva apenas <code>lista</code> e o nome. O tipo dos itens vem da lista usada na chamada.</div>
+        <h3>Saindo antes do fim</h3><p>Em uma rotina, <code>devolva</code> sozinho encerra a execução.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina verificarIdade requer (inteiro idade) {
+    se idade &lt; 0 {
+        mostre "Idade inválida"
+        devolva
+    }
+    mostre "Idade: {idade}"
+}
+
+verificarIdade(-1)
+verificarIdade(16)</code></pre></div>
+        <h3>Parâmetros <code>altera</code></h3><p>Normalmente, a rotina recebe uma <strong>cópia</strong> de cada valor. Com <code>altera</code>, as mudanças feitas no parâmetro voltam para a variável usada na chamada.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina trocar requer (altera inteiro a; altera inteiro b) {
+    inteiro auxiliar &lt;- a
+    a &lt;- b
+    b &lt;- auxiliar
+}
+
+rotina dobrarTodos requer (altera lista valores) {
+    contando i de 1 ate tamanho(valores) {
+        valores[i] &lt;- valores[i] * 2
+    }
+}
+
+inteiro x &lt;- 1
+inteiro y &lt;- 2
+trocar(x; y)
+mostre "x = {x}, y = {y}"
+
+lista inteiro numeros &lt;- [1; 2; 3]
+dobrarTodos(numeros)
+mostre numeros</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>x = 2, y = 1
+[2; 4; 6]</code></pre></div>
+        <div class="note">Com <code>altera</code>, a chamada precisa usar o nome de uma variável do mesmo tipo do parâmetro, e não um valor calculado.</div>
+      </section>
+
+      <section id="funcoes" data-title="função funcao requer resulta em devolva retorno valor">
+        <h2 class="section-title">Funções</h2><p class="lead">Funções devolvem um resultado com <code>devolva</code>.</p>
+        <div class="code-block"><div class="code-head"><span>Função</span><button class="copy" type="button">Copiar</button></div><pre><code>funcao somar requer (real a; real b) resulta em real {
+    devolva a + b
+}
+
+real resultado &lt;- somar(10,5; 20,75)
+mostre "Resultado: {resultado}"</code></pre></div>
+        <h3>Função que retorna lista</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>funcao criarNumeros resulta em lista inteiro {
+    devolva [10; 20; 30]
+}
+
+lista inteiro numeros &lt;- criarNumeros()
+mostre numeros</code></pre></div>
+      </section>
+
+      <section id="recursividade" data-title="recursividade recursiva fatorial função rotina contagem">
+        <h2 class="section-title">Recursividade</h2><p>Uma função ou rotina pode chamar a si mesma. Deve existir uma condição de parada.</p>
+        <h3>Fatorial</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>funcao fatorial requer (inteiro n) resulta em inteiro {
+    se n &lt;= 1 {
+        devolva 1
+    }
+
+    devolva n * fatorial(n - 1)
+}
+
+inteiro resultado &lt;- fatorial(5)
+mostre "Fatorial de 5: {resultado}"</code></pre></div>
+        <h3>Contagem regressiva</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>rotina contagem requer (inteiro numero) {
+    se numero &lt;= 0 {
+        mostre "Fim!"
+    }
+    caso contrario {
+        mostre "Número: {numero}"
+        contagem(numero - 1)
+    }
+}
+
+contagem(5)</code></pre></div>
+      </section>
+
+      <section id="escopo" data-title="escopo variável local global rotina função parâmetros">
+        <h2 class="section-title">Escopo</h2><p>Variáveis criadas dentro de rotinas e funções são locais.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro valor &lt;- 10
+
+rotina testar {
+    inteiro valor &lt;- 99
+    mostre "Dentro: {valor}"
+}
+
+testar()
+mostre "Fora: {valor}"</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Saída</span></div><pre><code>Dentro: 99
+Fora: 10</code></pre></div>
+        <h3>Escopo de blocos</h3><p>Cada bloco <code>{ }</code> tem seu próprio escopo: o que é declarado dentro de um <code>se</code> ou de um laço deixa de existir no fim do bloco. Variáveis de fora continuam acessíveis dentro do bloco.</p>
+        <div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>contando i de 1 ate 3 {
+    inteiro dobro &lt;- i * 2
+    mostre dobro
+}
+// aqui, "dobro" não existe mais</code></pre></div>
+        <div class="note">Rotinas e funções enxergam as variáveis globais, mas não as variáveis locais de quem as chamou.</div>
+      </section>
+
+      <section id="erros" data-title="erros mensagens linha coluna diagnóstico sintaxe execução divisão zero">
+        <h2 class="section-title">Mensagens de erro</h2><p class="lead">A Rubra procura indicar linha, coluna e trecho relacionado ao erro.</p>
+        <div class="code-block"><div class="code-head"><span>Programa com erro</span><button class="copy" type="button">Copiar</button></div><pre><code>inteiro a &lt;- 10
+inteiro b &lt;- 0
+
+mostre a / b</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Exemplo de diagnóstico</span></div><pre><code>Erro na linha 4, coluna 10.
+
+4 | mostre a / b
+             ^
+
+Não é possível dividir por zero.</code></pre></div>
+        <h3>Erros de sintaxe</h3><p>Erros encontrados antes de executar começam com <strong>Erro de sintaxe</strong> e dizem o que foi encontrado no lugar do que era esperado.</p>
+        <div class="code-block"><div class="code-head"><span>Programa com erro</span><button class="copy" type="button">Copiar</button></div><pre><code>lista inteiro numeros &lt;- [10 20]</code></pre></div>
+        <div class="code-block output"><div class="code-head"><span>Exemplo de diagnóstico</span></div><pre><code>Erro de sintaxe na linha 1, coluna 30.
+
+1 | lista inteiro numeros &lt;- [10 20]
+                                 ^
+
+Esperava ] para fechar a lista. Separe os itens com ;
+
+Encontrei o número 20.</code></pre></div>
+        <p>A Rubra também reconhece hábitos de outras linguagens e explica a forma correta: <code>==</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>, <code>8.5</code>, vírgula como separador, <code>senao</code>, <code>int</code>, <code>idade = 17</code> e outros.</p>
+      </section>
+
+      <section id="referencia" data-title="referência rápida resumo sintaxe tabela comandos palavras chave">
+        <h2 class="section-title">Referência rápida</h2>
+        <div class="table-wrap"><table><thead><tr><th>Recurso</th><th>Sintaxe</th></tr></thead><tbody>
+          <tr><td>Inteiro</td><td><code>inteiro idade &lt;- 16</code></td></tr><tr><td>Real</td><td><code>real nota &lt;- 8,5</code></td></tr><tr><td>Texto</td><td><code>texto nome &lt;- "Ana"</code></td></tr><tr><td>Lógico</td><td><code>logico ativo &lt;- verdadeiro</code></td></tr><tr><td>Atribuição</td><td><code>&lt;-</code></td></tr><tr><td>Igualdade</td><td><code>=</code></td></tr><tr><td>Decimal</td><td><code>,</code></td></tr><tr><td>Separador</td><td><code>;</code></td></tr><tr><td>Saída</td><td><code>mostre valor</code></td></tr><tr><td>Entrada</td><td><code>inteiro n &lt;- pergunte "Número:"</code></td></tr><tr><td>Interpolação</td><td><code>"Aluno: {nome}"</code></td></tr><tr><td>Condição</td><td><code>se condicao { ... }</code></td></tr><tr><td>Alternativa</td><td><code>caso condicao { ... }</code></td></tr><tr><td>Alternativa final</td><td><code>caso contrario { ... }</code></td></tr><tr><td>Laço contado</td><td><code>contando i de 1 ate 10 { ... }</code></td></tr><tr><td>Laço decrescente</td><td><code>contando i de 10 ate 1 decrescendo { ... }</code></td></tr><tr><td>Laço condicional</td><td><code>enquanto condicao { ... }</code></td></tr><tr><td>Pós-teste</td><td><code>repita { ... } ate que condicao</code></td></tr><tr><td>Lista</td><td><code>lista inteiro n &lt;- [10; 20; 30]</code></td></tr><tr><td>Tamanho</td><td><code>tamanho(lista)</code></td></tr><tr><td>Adicionar</td><td><code>adicione valor em lista</code></td></tr><tr><td>Inserir</td><td><code>insira valor na posicao 2 de lista</code></td></tr><tr><td>Remover</td><td><code>remova lista[2]</code></td></tr><tr><td>Percorrer</td><td><code>para cada item em lista { ... }</code></td></tr><tr><td>Rotina</td><td><code>rotina nome requer (...) { ... }</code></td></tr><tr><td>Função</td><td><code>funcao nome requer (...) resulta em tipo { ... }</code></td></tr><tr><td>Retorno</td><td><code>devolva valor</code></td></tr><tr><td>Sair da rotina</td><td><code>devolva</code></td></tr><tr><td>Parâmetro alterável</td><td><code>requer (altera inteiro x)</code></td></tr><tr><td>Divisão inteira</td><td><code>7 div 2</code></td></tr><tr><td>Comentário</td><td><code>// comentário</code></td></tr>
+        </tbody></table></div>
+        <h3>Exemplo integrado</h3><div class="code-block"><div class="code-head"><span>Rubra</span><button class="copy" type="button">Copiar</button></div><pre><code>funcao calcularMedia requer (real nota1; real nota2) resulta em real {
+    devolva (nota1 + nota2) / 2
+}
+
+texto aluno &lt;- pergunte "Aluno:"
+real nota1 &lt;- pergunte "Nota 1:"
+real nota2 &lt;- pergunte "Nota 2:"
+
+real media &lt;- calcularMedia(nota1; nota2)
+
+mostre "Aluno: {aluno}"
+mostre "Média: {media}"
+
+se media &gt;= 7 {
+    mostre "Situação: aprovado"
+}
+caso media &gt;= 5 {
+    mostre "Situação: recuperação"
+}
+caso contrario {
+    mostre "Situação: reprovado"
+}</code></pre></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="brand-symbol footer-symbol">{R}</span>
+          <div>
+            <strong>Rubra 0.1.0</strong>
+            <span>Linguagem de programação educacional em português brasileiro.</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="/rubra/index.html">Rubra</a>
+          <a href="../index.html#download">Download</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+    <script src="script.js"></script>
+</body>
+</html>

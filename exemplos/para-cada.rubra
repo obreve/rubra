@@ -1,0 +1,40 @@
+lista texto alunos <- [
+    "Ana";
+    "Bruno";
+    "Carlos";
+    "Daniela"
+]
+
+mostre "Alunos:"
+
+para cada aluno em alunos {
+    mostre aluno
+}
+
+
+lista inteiro numeros <- [
+    10;
+    20;
+    30;
+    40
+]
+
+inteiro soma <- 0
+
+para cada numero em numeros {
+    soma <- soma + numero
+}
+
+mostre "Soma:"
+mostre soma
+
+
+mostre "Testando independência:"
+
+para cada numero em numeros {
+    numero <- numero * 2
+    mostre numero
+}
+
+mostre "Lista original:"
+mostre numeros

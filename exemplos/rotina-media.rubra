@@ -1,0 +1,26 @@
+rotina mostrarMedia requer (texto aluno; real nota1; real nota2) {
+
+    real media <- (nota1 + nota2) / 2
+
+    mostre "Aluno: " + aluno
+    mostre "Média: " + media
+
+    se media >= 7 {
+        mostre "Aprovado"
+    }
+    caso contrario {
+        mostre "Reprovado"
+    }
+}
+
+
+texto nome <- pergunte "Nome do aluno?"
+
+real primeira <- pergunte "Primeira nota?"
+real segunda <- pergunte "Segunda nota?"
+
+mostrarMedia(
+    nome;
+    primeira;
+    segunda
+)

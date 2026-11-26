@@ -1,0 +1,9 @@
+funcao somar requer (inteiro a; inteiro b) resulta em inteiro {
+
+    devolva a + b
+}
+
+
+inteiro resultado <- somar(10; 5) * 2
+
+mostre resultado

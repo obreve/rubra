@@ -1,0 +1,10 @@
+lista inteiro numeros <- [10; 20; 30; 40; 50]
+
+mostre "Quantidade:"
+mostre tamanho(numeros)
+
+mostre "Elementos:"
+
+contando i de 1 ate tamanho(numeros) {
+    mostre numeros[i]
+}

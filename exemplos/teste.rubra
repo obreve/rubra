@@ -1,0 +1,8 @@
+inteiro idade <- 18
+
+se idade = 18 {
+    mostre "A idade é 18"
+}
+caso contrario {
+    mostre "Outra idade"
+}

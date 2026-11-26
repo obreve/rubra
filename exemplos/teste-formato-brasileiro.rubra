@@ -1,0 +1,20 @@
+texto aluno <- "Ana"
+
+real nota1 <- 7,5
+real nota2 <- 8,75
+
+funcao calcularMedia requer (real a; real b) resulta em real {
+    devolva (a + b) / 2
+}
+
+real media <- calcularMedia(nota1; nota2)
+
+lista real notas <- [nota1; nota2; media]
+
+mostre "Aluno: {aluno}"
+mostre "Nota 1: {nota1}"
+mostre "Nota 2: {nota2}"
+mostre "Média: {media}"
+mostre "Notas:"
+
+mostre notas

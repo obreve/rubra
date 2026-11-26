@@ -1,0 +1,9 @@
+inteiro numero <- 0
+
+repita {
+
+    numero <- numero + 1
+
+    mostre numero
+
+} ate que numero = 5

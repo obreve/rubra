@@ -1,0 +1,47 @@
+# Roda os testes da Rubra em Windows, Linux e macOS a cada envio (push) ou pull request.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    name: Testes (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Compilar
+        run: cargo build --release
+
+      - name: Testes
+        run: cargo test --release
+
+      - name: Análise estática (clippy)
+        run: cargo clippy --release --all-targets
+
+      - name: Formatação (rustfmt)
+        run: cargo fmt --check
+
+  windows-32-bits:
+    name: Compilação para Windows 32 bits
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc
+      - name: Compilar
+        run: cargo build --release --target i686-pc-windows-msvc
+      - name: Executar um exemplo com o executável de 32 bits
+        run: target/i686-pc-windows-msvc/release/rubra.exe exemplos/integracao-final.rubra

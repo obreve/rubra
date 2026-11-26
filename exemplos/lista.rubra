@@ -1,0 +1,22 @@
+lista inteiro numeros <- [10; 20; 30; 40]
+
+mostre numeros
+
+mostre "Primeiro:"
+mostre numeros[1]
+
+mostre "Último:"
+mostre numeros[4]
+
+
+numeros[2] <- 99
+
+mostre "Depois da alteração:"
+mostre numeros
+
+
+mostre "Percorrendo a lista:"
+
+contando i de 1 ate 4 {
+    mostre numeros[i]
+}
